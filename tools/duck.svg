@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 -30 1000 1000">
+  <title>SrTermax duck</title>
+  <defs>
+    <filter id="gs" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="gm" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="11" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="b6" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+    <filter id="b22" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="22"/></filter>
+    <filter id="b30" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="30"/></filter>
+    <radialGradient id="body" cx=".36" cy=".3" r=".85">
+      <stop offset="0" stop-color="#2c4d35"/><stop offset=".45" stop-color="#14281b"/><stop offset="1" stop-color="#060d08"/>
+    </radialGradient>
+    <linearGradient id="wing" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22402a"/><stop offset="1" stop-color="#0a1610"/>
+    </linearGradient>
+    <linearGradient id="bkt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffb648"/><stop offset="1" stop-color="#e06d00"/>
+    </linearGradient>
+    <linearGradient id="bkb" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d16200"/><stop offset="1" stop-color="#8a3a00"/>
+    </linearGradient>
+    <linearGradient id="lens" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#14401a"/><stop offset=".5" stop-color="#061409"/><stop offset="1" stop-color="#010402"/>
+    </linearGradient>
+    <linearGradient id="crown" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1d4a1f"/><stop offset="1" stop-color="#071509"/>
+    </linearGradient>
+    <clipPath id="lc"><path d="M212 240H400C404 300 382 338 332 342H262C226 338 206 300 212 240Z"/></clipPath>
+    <g id="sil">
+      <path d="M300 500C150 560 110 760 250 870C360 950 640 965 800 905C930 855 985 740 965 600C958 545 965 470 990 400C930 430 880 470 800 480C720 490 640 470 580 430Z"/>
+      <path d="M378 122C366 74 396 40 440 28C425 58 430 80 450 96C470 60 512 54 546 60C508 80 498 106 484 128Z"/>
+      <circle cx="390" cy="330" r="215"/>
+    </g>
+  </defs>
+
+  <!-- aura + unified neon outline + body -->
+  <use href="#sil" fill="#4dff3a" opacity=".22" filter="url(#b30)"/>
+  <use href="#sil" fill="none" stroke="#4dff3a" stroke-width="24" stroke-linejoin="round" filter="url(#gm)"/>
+  <use href="#sil" fill="none" stroke="#d6ffc4" stroke-width="7" stroke-linejoin="round" opacity=".55"/>
+  <use href="#sil" fill="url(#body)"/>
+
+  <!-- soft highlights -->
+  <ellipse cx="320" cy="205" rx="105" ry="52" transform="rotate(-28 320 205)" fill="#e8ffe0" opacity=".1" filter="url(#b22)"/>
+  <path d="M215 610C190 690 215 790 300 850" fill="none" stroke="#e8ffe0" stroke-width="16" stroke-linecap="round" opacity=".07" filter="url(#b6)"/>
+  <path d="M600 470C700 500 820 495 930 440" fill="none" stroke="#4dff3a" stroke-width="6" opacity=".22" filter="url(#b6)"/>
+
+  <!-- wing -->
+  <path d="M520 640C600 570 780 575 840 660C860 700 830 740 780 750C700 765 600 745 545 705C520 690 510 660 520 640Z" fill="url(#wing)" stroke="#4dff3a" stroke-width="5" stroke-opacity=".75" filter="url(#gs)"/>
+  <g fill="none" stroke="#4dff3a" stroke-width="4" stroke-linecap="round" opacity=".45">
+    <path d="M575 668C645 640 735 642 808 672"/><path d="M578 700C650 682 730 684 800 706"/><path d="M600 728C660 720 720 722 770 734"/>
+  </g>
+
+  <!-- chest </> (paths, no font needed) -->
+  <g transform="rotate(-6 330 748)" fill="none" stroke="#b8ff3c" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" filter="url(#gs)">
+    <path d="M290 722 258 748 290 774"/><path d="M318 784 342 712"/><path d="M370 722 402 748 370 774"/>
+  </g>
+
+  <!-- beak -->
+  <g filter="url(#gs)" stroke="#6b2c00" stroke-width="5" stroke-linejoin="round">
+    <path d="M210 355C140 362 80 372 55 395C100 428 172 422 232 395Z" fill="url(#bkb)"/>
+    <path d="M205 298C150 268 70 274 28 320C58 346 130 362 218 353Z" fill="url(#bkt)"/>
+  </g>
+  <path d="M72 314C112 294 160 292 198 304" fill="none" stroke="#ffe3b5" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+  <ellipse cx="118" cy="306" rx="11" ry="5" fill="#6b2c00" transform="rotate(-8 118 306)"/>
+  <path d="M222 354C240 362 254 372 262 386" fill="none" stroke="#ff9a2e" stroke-width="6" stroke-linecap="round" opacity=".8"/>
+
+  <!-- brow -->
+  <path d="M292 190C330 176 378 178 414 198" fill="none" stroke="#4dff3a" stroke-width="9" stroke-linecap="round" opacity=".8" filter="url(#gs)"/>
+
+  <!-- sunglasses -->
+  <path d="M416 236C480 240 540 250 592 264" fill="none" stroke="#030805" stroke-width="20" stroke-linecap="round"/>
+  <path d="M416 234C480 238 540 248 590 262" fill="none" stroke="#4dff3a" stroke-width="4" opacity=".85" filter="url(#gs)"/>
+  <path d="M190 220H428L422 248H196Z" fill="#040906" stroke="#4dff3a" stroke-width="5" stroke-linejoin="round" filter="url(#gs)"/>
+  <path d="M212 240H400C404 300 382 338 332 342H262C226 338 206 300 212 240Z" fill="url(#lens)" stroke="#4dff3a" stroke-width="6" stroke-linejoin="round" filter="url(#gs)"/>
+  <g clip-path="url(#lc)">
+    <path d="M252 240H304L240 342H188Z" fill="#b8ff3c" opacity=".2"/>
+    <path d="M326 240H350L288 342H264Z" fill="#b8ff3c" opacity=".13"/>
+    <rect x="228" y="250" width="44" height="9" rx="4.5" fill="#fff" opacity=".55"/>
+  </g>
+  <path d="M198 222H420" stroke="#e8ffe0" stroke-width="2.5" opacity=".35"/>
+
+  <!-- crown -->
+  <g transform="translate(298 92) rotate(-16) scale(.511)" stroke="#b8ff3c" stroke-width="10" stroke-linejoin="round">
+    <path d="M-150-75-62 0 0-112 62 0 150-75 128 58H-128Z" fill="#4dff3a" stroke="none" opacity=".35" filter="url(#b22)"/>
+    <path d="M-150-75-62 0 0-112 62 0 150-75 128 58H-128Z" fill="url(#crown)" filter="url(#gs)"/>
+    <rect x="-136" y="58" width="272" height="40" rx="8" fill="url(#crown)" filter="url(#gs)"/>
+    <g fill="#b8ff3c" stroke="none" filter="url(#gs)">
+      <path d="M0 18 18 38 0 58-18 38Z"/>
+      <circle cx="-150" cy="-75" r="13"/><circle cx="0" cy="-112" r="15"/><circle cx="150" cy="-75" r="13"/>
+    </g>
+    <circle cx="-80" cy="78" r="7" fill="#b8ff3c" stroke="none"/><circle cx="80" cy="78" r="7" fill="#b8ff3c" stroke="none"/>
+  </g>
+</svg>
