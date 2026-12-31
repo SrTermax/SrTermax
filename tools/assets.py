@@ -8,14 +8,13 @@ def hero():
     parts = []
     # nome
     d_name, w_name = text("SrTermax", 64, 168, 104, wght=800, wdth=112.5, track=-3)
-    d_sub, _ = text("Founder of flye.win. One key, every API.", 68, 218, 25, wght=400, wdth=75)
-    # terminal: comando em 2 linhas (com \), digitado em sequencia, depois a resposta
+    d_sub, _ = text("Native Windows tools in Rust. APIs in Go.", 68, 218, 25, wght=400, wdth=75)
+    # terminal: "ls ~/projects" digitado, depois a lista de projetos e um prompt novo
     size = 21
     adv = advance(size, 400, 75)
     X0 = 68
-    rate = 0.042
-    lines = [(X0 + adv*2, 286, "curl flye.win/v1/utils/uuid \\"),
-             (X0 + adv*4, 318, '-H "Authorization: Bearer $FLYE_KEY"')]
+    rate = 0.06
+    lines = [(X0 + adv*2, 286, "ls ~/projects")]
     d_prompt, _ = text("$", X0, 286, size, wght=700, wdth=75)
     typed = []
     t = 0.6
@@ -25,9 +24,12 @@ def hero():
         typed.append(dict(x=lx, y=ly, d=d, w=w, n=len(s), t0=t, t1=t + dur))
         t += dur + 0.18
     t_resp = typed[-1]["t1"] + 0.45
-    RY = 362
-    d_st, w_st = text("200", X0, RY, size, wght=700, wdth=75)
-    d_resp, w_resp = text(' {"uuid": "0b9e4c1a-6f2d-4e8b-9a71-c3d5e2f80a14"}', X0 + w_st, RY, size, wght=400, wdth=75)
+    d_st, w_st = text("intacto/", X0, 322, size, wght=700, wdth=75)
+    d_resp, _ = text("  oxibar/  flye.win/  srfibergo/", X0 + w_st, 322, size, wght=400, wdth=75)
+    # prompt novo, com o cursor piscando depois dele
+    RY = 358
+    d_p2, w_p2 = text("$", X0, RY, size, wght=700, wdth=75)
+    w_st, w_resp = 0, w_p2 + adv
 
     # lago de caracteres
     pond_rows = []
@@ -76,7 +78,7 @@ def hero():
     """
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-labelledby="t d">',
            '<title id="t">SrTermax</title>',
-           '<desc id="d">SrTermax, founder of flye.win. A terminal runs curl flye.win/v1/utils/uuid and gets a 200 response, while a neon rubber duck floats on a pond of tildes.</desc>',
+           '<desc id="d">SrTermax, software engineer. A terminal lists the projects intacto, oxibar, flye.win and srfibergo, while a neon rubber duck floats on a pond of tildes.</desc>',
            f"<style>{css}</style>",
            f'<defs><clipPath id="frame"><rect width="{W}" height="{H}" rx="18"/></clipPath>'
            + "".join(f'<clipPath id="tc{i}" class="tc"><rect x="{ln["x"]-1:.1f}" y="{ln["y"]-24}" width="{ln["w"]+4:.1f}" height="32" style="transform-origin:{ln["x"]-1:.1f}px 0"/></clipPath>' for i, ln in enumerate(typed)) +
@@ -104,7 +106,7 @@ def hero():
         out.append(f'<g clip-path="url(#tc{i})"><path class="cmd" d="{ln["d"]}"/></g>')
         out.append(f'<g class="cw cw{i}"><g class="cg{i}"><rect class="cursor ch{i}" x="{ln["x"]:.1f}" y="{ln["y"]-17}" width="{adv*0.9:.1f}" height="22"/></g></g>')
     out += [
-        f'<g class="later"><path class="ok" d="{d_st}"/><path class="resp" d="{d_resp}"/></g>',
+        f'<g class="later"><path class="ok" d="{d_st}"/><path class="resp" d="{d_resp}"/><path class="prompt" d="{d_p2}"/></g>',
         f'<g class="later"><rect class="cursor blink" x="{X0 + w_st + w_resp + 6:.1f}" y="{RY - 17}" width="{adv*0.9:.1f}" height="22"/></g>',
         '</g>',
         f'<rect x=".75" y=".75" width="{W-1.5}" height="{H-1.5}" rx="17.5" fill="none" stroke="#ffffff" stroke-opacity=".08" stroke-width="1.5"/>',
@@ -223,6 +225,76 @@ def oxibar():
     out.append("</svg>")
     return "\n".join(out)
 
+# ======================= INTACTO (troca o Windows, o resto do disco fica) =======================
+def intacto():
+    W, H = 1200, 214
+    STEEL, RUST, TEAL = "#707c83", "#c2491c", "#3a9c88"
+    T = 9.0
+    def pct(t): return f"{t/T*100:.2f}%"
+    ease = "cubic-bezier(.33,1,.68,1)"
+    # linha do tempo (s): 0-1.6 Windows 10 | 1.6-2.4 sai | 2.4-3.3 entra o 11 | 3.3-8.2 fica | 8.2-9 volta
+    css = f"""
+    .old{{transform-box:fill-box;transform-origin:0 50%;animation:old {T}s infinite}}
+    @keyframes old{{0%,{pct(1.6)}{{transform:scaleX(1);opacity:1;animation-timing-function:{ease}}}{pct(2.4)},{pct(8.2)}{{transform:scaleX(0);opacity:0}}{pct(8.8)},100%{{transform:scaleX(1);opacity:1}}}}
+    .neu{{transform-box:fill-box;transform-origin:0 50%;animation:neu {T}s infinite}}
+    @keyframes neu{{0%,{pct(2.4)}{{transform:scaleX(0);opacity:0;animation-timing-function:{ease}}}{pct(3.3)},{pct(8.2)}{{transform:scaleX(1);opacity:1}}{pct(8.8)},100%{{transform:scaleX(1);opacity:0}}}}
+    .lold{{animation:lold {T}s infinite}} .lneu{{animation:lneu {T}s infinite}}
+    @keyframes lold{{0%,{pct(1.4)}{{opacity:1}}{pct(1.7)},{pct(8.6)}{{opacity:0}}{pct(8.9)},100%{{opacity:1}}}}
+    @keyframes lneu{{0%,{pct(3.1)}{{opacity:0}}{pct(3.5)},{pct(8.2)}{{opacity:1}}{pct(8.6)},100%{{opacity:0}}}}
+    .keep{{animation:keep {T}s infinite}}
+    @keyframes keep{{0%,{pct(1.6)}{{opacity:0}}{pct(2.0)},{pct(8.2)}{{opacity:1}}{pct(8.6)},100%{{opacity:0}}}}
+    .glow{{animation:glow {T}s infinite}}
+    @keyframes glow{{0%,{pct(1.6)}{{stroke-opacity:0}}{pct(2.0)}{{stroke-opacity:.9}}{pct(3.6)},100%{{stroke-opacity:0}}}}
+    @media (prefers-reduced-motion:reduce){{.old,.lold{{animation:none;opacity:0}} .neu,.lneu,.keep{{animation:none;opacity:1;transform:none}} .glow{{animation:none;stroke-opacity:0}}}}
+    """
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-labelledby="it id">',
+           '<title id="it">Intacto</title>',
+           '<desc id="id">A disk bar: the Windows 10 segment is swapped for Windows 11 while games, files, browsers and logins stay in place.</desc>',
+           f"<style>{css}</style>",
+           f'<defs><clipPath id="if"><rect width="{W}" height="{H}" rx="18"/></clipPath>'
+           '<linearGradient id="iwall" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d2226"/><stop offset=".6" stop-color="#15191c"/><stop offset="1" stop-color="#111416"/></linearGradient>'
+           '</defs>',
+           '<g clip-path="url(#if)">',
+           f'<rect width="{W}" height="{H}" fill="url(#iwall)"/>']
+    # marca: tres barras numa caixa, como o icone do app
+    mx, my, ms = 40, 34, 64
+    out.append(f'<rect x="{mx}" y="{my}" width="{ms}" height="{ms}" rx="14" fill="#2b3236" stroke="#3a4247" stroke-width="1.5"/>')
+    for i, c in enumerate([STEEL, RUST, TEAL]):
+        out.append(f'<rect x="{mx + 15 + i*13}" y="{my+15}" width="9" height="34" rx="2.5" fill="{c}"/>')
+    d, _ = text("Intacto", 124, 70, 34, wght=800, wdth=112.5, track=-1)
+    out.append(f'<path fill="{PAPER}" d="{d}"/>')
+    d, _ = text("Swap Windows without formatting. Encrypted backup, games stay installed.", 126, 98, 17, wght=400, wdth=75)
+    out.append(f'<path fill="{MUTED}" d="{d}"/>')
+    dA, wA = text("Windows 10", 0, 0, 15, wght=500, wdth=75)
+    dB, wB = text("nothing left behind", 0, 0, 15, wght=500, wdth=75)
+    out.append(f'<g class="lold" transform="translate({W-40-wA:.1f} 70)"><path fill="{MUTED}" d="{dA}"/></g>')
+    out.append(f'<g class="lneu" transform="translate({W-40-wB:.1f} 70)"><path fill="{TEAL}" d="{dB}"/></g>')
+    # barra do disco
+    bx, by, bh, bw = 40, 140, 46, W - 80
+    out.append(f'<rect x="{bx}" y="{by}" width="{bw}" height="{bh}" rx="6" fill="#0e1113" stroke="#2b3236" stroke-width="1.5"/>')
+    segs = [("Games", 280, "#59646a"), ("Pictures", 140, TEAL), ("Documents", 140, "#33897a"),
+            ("Browsers", 120, "#2f7d6f"), ("Logins", 100, "#2b7266"), ("Saves", 90, "#27675c")]
+    win_w = 250
+    x = bx + 3
+    def seg(cls, x, w, col, label, lcls=""):
+        dl, _ = text(label, 0, 0, 15, wght=600, wdth=75)
+        return (f'<g class="{cls}"><rect x="{x:.1f}" y="{by+3}" width="{w-3:.1f}" height="{bh-6}" rx="3.5" fill="{col}"/>'
+                f'<path class="{lcls}" fill="{PAPER}" transform="translate({x+12:.1f} {by+bh/2+5.5})" d="{dl}"/></g>')
+    out.append(seg("old", x, win_w, STEEL, "Windows 10"))
+    out.append(seg("neu", x, win_w, RUST, "Windows 11"))
+    x += win_w
+    for label, w, col in segs:
+        out.append(seg("", x, w, col, label))
+        out.append(f'<rect class="glow" x="{x:.1f}" y="{by+3}" width="{w-3:.1f}" height="{bh-6}" rx="3.5" fill="none" stroke="{LIME}" stroke-width="1.5" stroke-opacity="0"/>')
+        # visto de "ficou no lugar"
+        cx, cy = x + w - 16, by + bh/2
+        out.append(f'<path class="keep" d="M{cx-5} {cy}l3.5 3.5 6.5-7" fill="none" stroke="{PAPER}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>')
+        x += w
+    out.append('</g>')
+    out.append(f'<rect x=".75" y=".75" width="{W-1.5}" height="{H-1.5}" rx="17.5" fill="none" stroke="#ffffff" stroke-opacity=".08" stroke-width="1.5"/>')
+    out.append("</svg>")
+    return "\n".join(out)
+
 # ======================= RODAPE =======================
 def footer():
     W, H = 1200, 150
@@ -249,7 +321,7 @@ def footer():
 if __name__ == "__main__":
     out = os.path.join(HERE, "..", "assets")
     os.makedirs(out, exist_ok=True)
-    for name, fn in [("hero", hero), ("oxibar", oxibar), ("duck-footer", footer)]:
+    for name, fn in [("hero", hero), ("oxibar", oxibar), ("intacto", intacto), ("duck-footer", footer)]:
         s = fn()
         open(os.path.join(out, f"{name}.svg"), "w", encoding="utf-8").write(s)
         print(name, len(s.encode()), "bytes")

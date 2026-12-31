@@ -1,11 +1,6 @@
-<a href="https://flye.win">
-  <img src="assets/hero.svg" width="100%" alt="SrTermax. Founder of flye.win. One key, every API. A terminal calls the flye.win UUID API while a neon rubber duck floats beside it.">
+<a href="https://github.com/SrTermax?tab=repositories">
+  <img src="assets/hero.svg" width="100%" alt="SrTermax, software engineer. Native Windows tools in Rust, APIs in Go. A terminal lists the projects intacto, oxibar, flye.win and srfibergo while a neon rubber duck floats beside it.">
 </a>
-
-<p align="center">
-  <a href="https://flye.win"><img src="https://img.shields.io/badge/flye.win-One_key._Every_API.-cdf349?style=for-the-badge&labelColor=0b0c0e" alt="flye.win"></a>
-  <a href="https://flye.win/status"><img src="https://img.shields.io/website?url=https%3A%2F%2Fflye.win%2Fhealthz&label=status&up_message=online&down_message=offline&style=for-the-badge&labelColor=0b0c0e" alt="flye.win status"></a>
-</p>
 
 <p align="center">
   <a href="https://www.linkedin.com/in/srtermax/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=flat&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
@@ -15,99 +10,58 @@
   <a href="https://github.com/SrTermax"><img src="https://komarev.com/ghpvc/?username=SrTermax&style=flat&color=cdf349&label=profile+views" alt="Profile views"></a>
 </p>
 
-## flye.win
+Hi, I'm **SrTermax**, a software engineer who builds **native Windows apps in Rust** and **fast APIs in Go**. I like small binaries, honest interfaces and software that respects your machine.
 
-**One key. Every API.** flye.win is an API marketplace: you create one key and use it across every API in the catalog, with clear limits, predictable pricing, and docs generated straight from the code.
+## Latest
 
-| API | What it does |
-| --- | --- |
-| [**Stickers**](https://flye.win/apis/stickers) | Search stickers and animated GIFs, with ready-to-use links |
-| [**CDN**](https://flye.win/apis/cdn) | Image hosting with public links, organized in projects and folders |
-| [**Utils**](https://flye.win/apis/utils) | UUIDs, hashes, Base64, IP lookup. The small things every app needs |
+<a href="https://github.com/SrTermax/intacto">
+  <img src="assets/intacto.svg" width="100%" alt="Intacto: a disk bar where the Windows 10 segment is swapped for Windows 11 while games, files, browsers and logins stay in place.">
+</a>
 
-```bash
-curl https://flye.win/v1/utils/uuid -H "Authorization: Bearer $FLYE_KEY"
-```
-
-**Why developers pick it**
-
-- **One key for everything.** Subscribe only to the APIs you use and authenticate them all the same way.
-- **Free plan on every API.** No credit card to start.
-- **Test keys** (`flye_test_…`). Integrate and run CI against documented examples without spending quota.
-- **Official SDKs** for JavaScript/TypeScript and Python, plus a public **OpenAPI 3.1** spec.
-- **Try it in the browser.** Every endpoint has a playground and examples in curl, JS, Python, Go and PHP.
-- **Full visibility.** Per-request logs, usage and limits in real time on the dashboard.
-- **Pay your way.** Card in BRL or USD, Pix and Pix Automático.
-- **Security first.** Two-factor authentication, scoped keys, IP allowlists and per-end-user rate limits.
+**[Intacto](https://github.com/SrTermax/intacto)** swaps Windows without formatting and without leaving anything behind. It makes a password-locked backup of your files, browsers, logins and game saves, builds a boot USB drive from your own ISO, puts the new Windows on the same disk while your games stay installed, and brings everything back. Open source, Rust + Slint.
 
 <p>
-  <a href="https://flye.win/register"><img src="https://img.shields.io/badge/Create_a_free_account-cdf349?style=flat-square&labelColor=0b0c0e" alt="Create a free account"></a>
-  <a href="https://flye.win/docs"><img src="https://img.shields.io/badge/Documentation-0b0c0e?style=flat-square" alt="Documentation"></a>
-  <a href="https://flye.win/docs/sdk"><img src="https://img.shields.io/badge/SDKs-0b0c0e?style=flat-square" alt="SDKs"></a>
-  <a href="https://flye.win/openapi.json"><img src="https://img.shields.io/badge/OpenAPI-0b0c0e?style=flat-square&logo=openapiinitiative&logoColor=white" alt="OpenAPI"></a>
-  <a href="https://flye.win/status"><img src="https://img.shields.io/badge/Status-0b0c0e?style=flat-square" alt="Status"></a>
+  <a href="https://github.com/SrTermax/intacto/releases/latest"><img src="https://img.shields.io/badge/Download-c2491c?style=flat-square&logo=windows&logoColor=white" alt="Download Intacto"></a>
+  <a href="https://srtermax.github.io/intacto/#en"><img src="https://img.shields.io/badge/Watch_the_video-1b1f22?style=flat-square&logo=youtube&logoColor=white" alt="Watch the video"></a>
+  <a href="https://github.com/SrTermax/intacto"><img src="https://img.shields.io/github/stars/SrTermax/intacto?style=flat-square&color=3a9c88&label=stars" alt="GitHub stars"></a>
 </p>
-
-## How I build
-
-I lead flye.win end to end: product, architecture, infrastructure and the developer experience. A few principles I hold the team and the code to:
-
-- **Developer experience is the product.** If the docs need a support ticket to be understood, the docs are wrong.
-- **Fast by default.** Every page and every request has a budget, and we measure it.
-- **No surprises on the bill.** Limits and prices are public, and quotas are visible before they run out.
-- **Secure without friction.** Strong defaults that don't get in the way of shipping.
-
-## Also building
 
 <a href="https://github.com/SrTermax/oxibar">
   <img src="assets/oxibar.svg" width="100%" alt="Oxibar: a Windows 10 taskbar whose icons slide to the center, like Windows 11, and re-center when a new app opens.">
 </a>
 
-**[Oxibar](https://github.com/SrTermax/oxibar)** centers the Windows 10 taskbar icons like Windows 11, with transparent, blur and acrylic looks. It's a single native Rust app that uses about 3 MB of RAM and updates itself.
+**[Oxibar](https://github.com/SrTermax/oxibar)** centers the Windows 10 taskbar icons like Windows 11, with transparent, blur and acrylic looks. A single native Rust app that uses about 3 MB of RAM and updates itself.
 
-**[HadaGest](https://hadagest.com)** is a business management platform that simplifies operations, orders and customer relationships.
+<p>
+  <a href="https://github.com/SrTermax/oxibar/releases/latest"><img src="https://img.shields.io/badge/Download-A32E0C?style=flat-square&logo=windows&logoColor=white" alt="Download Oxibar"></a>
+  <a href="https://github.com/SrTermax/oxibar/releases/latest"><img src="https://img.shields.io/github/v/release/SrTermax/oxibar?style=flat-square&color=555555&label=version" alt="Oxibar version"></a>
+</p>
 
-### Open source
+## Building
 
-**[SrFiberGo](https://www.npmjs.com/package/srfibergo)** scaffolds REST APIs with Go and Fiber.
+**[flye.win](https://flye.win)** · one key, every API. An API marketplace with a free plan on every API, test keys, official SDKs and docs generated from the code.
+[![status](https://img.shields.io/website?url=https%3A%2F%2Fflye.win%2Fhealthz&label=status&up_message=online&down_message=offline&style=flat-square&labelColor=0b0c0e)](https://flye.win/status)
 
-```bash
-npx srfibergo create my-project
-```
+**[HadaGest](https://hadagest.com)** · business management for orders, operations and customers.
 
-[![npm](https://img.shields.io/npm/v/srfibergo?style=flat-square&color=555555)](https://www.npmjs.com/package/srfibergo) [![GitHub stars](https://img.shields.io/github/stars/SrTermax/srfibergo?style=flat-square&color=555555)](https://github.com/SrTermax/srfibergo)
+## Open source
 
-**[SrNodeTS](https://www.npmjs.com/package/srnodets)** generates structured Node.js + TypeScript projects.
-
-```bash
-npx srnodets my-project
-```
-
-[![npm](https://img.shields.io/npm/v/srnodets?style=flat-square&color=555555)](https://www.npmjs.com/package/srnodets)
-
-**[Figma → Lua (MTA)](https://github.com/SrTermax/Conversor-de-Figma-para-Lua-MTA)** is a Figma plugin that turns UI designs into Lua code for Multi Theft Auto: San Andreas.
+- **[SrFiberGo](https://github.com/SrTermax/srfibergo)** · scaffold a Go + Fiber + Tailwind project with `npx srfibergo create my-project` &nbsp;[![stars](https://img.shields.io/github/stars/SrTermax/srfibergo?style=flat-square&color=555555)](https://github.com/SrTermax/srfibergo) [![npm](https://img.shields.io/npm/v/srfibergo?style=flat-square&color=555555)](https://www.npmjs.com/package/srfibergo)
+- **[SrNodeTS](https://github.com/SrTermax/Cli-SrNodeTs)** · Node + Express + TypeScript starter with `npx srnodets my-project` &nbsp;[![npm](https://img.shields.io/npm/v/srnodets?style=flat-square&color=555555)](https://www.npmjs.com/package/srnodets)
+- **[Figma → Lua](https://github.com/SrTermax/Conversor-de-Figma-para-Lua-MTA)** · Figma plugin that turns UI designs into Lua for MTA:SA
 
 ## Stack
 
 ```toml
-# stack.toml
-
 [languages]
-daily = ["Go", "TypeScript", "Rust"]
-also  = ["C++", "Python", "JavaScript", "C#", "PHP"]
+daily = ["Rust", "Go", "TypeScript"]
+also  = ["C++", "Python", "C#"]
 
-[backend]
-servers = ["Node.js", "Fiber", "Express"]
-data    = ["PostgreSQL", "MongoDB", "MySQL", "SQLite"]
-
-[frontend]
-web     = ["React", "Next.js", "Tailwind CSS"]
-desktop = ["Electron", "Wails", "Win32"]
-
-[infra]
-ship     = ["Docker", "Nginx", "Cloudflare"]
-payments = ["Stripe", "Pix"]
-tools    = ["Git", "Figma", "Postman"]
+[build]
+desktop = ["Slint", "egui", "Win32"]
+web     = ["Fiber", "Node.js", "React", "Next.js", "Tailwind CSS"]
+data    = ["PostgreSQL", "MongoDB", "SQLite"]
+ship    = ["Docker", "Nginx", "Cloudflare"]
 ```
 
 ## Contributions
@@ -123,9 +77,9 @@ tools    = ["Git", "Figma", "Postman"]
 <p align="center">
   <a href="https://flye.win"><b>flye.win</b></a>
   &nbsp;&nbsp;
-  <a href="https://flye.win/docs">Docs</a>
+  <a href="https://github.com/SrTermax/intacto">Intacto</a>
+  &nbsp;&nbsp;
+  <a href="https://github.com/SrTermax/oxibar">Oxibar</a>
   &nbsp;&nbsp;
   <a href="https://www.buymeacoffee.com/SrTermax">Buy me a coffee</a>
-  &nbsp;&nbsp;
-  <a href="https://x.com/SrTermax">X</a>
 </p>
